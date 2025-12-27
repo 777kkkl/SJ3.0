@@ -1,51 +1,51 @@
 <template>
-	<div>
-		<div class="login-container">
-			<el-form class="login_form animate__animated animate__fadeInUp">
-				<div class="login_form2">
-					<div class="title-container">水径小区外卖管理系统</div>
-					<div v-if="loginType==1" class="list-item">
-						<div class="lable">
-							账号：
-						</div>
-						<input placeholder="请输入账号：" name="username" type="text" v-model="rulesForm.username">
-					</div>
-					<div v-if="loginType==1" class="list-item">
-						<div class="lable">
-							密码：
-						</div>
-						<div class="password-box">
-							<input placeholder="请输入密码：" name="password" :type="showPassword?'text':'password'" v-model="rulesForm.password">
-							<span class="icon iconfont" :class="showPassword?'icon-liulan13':'icon-liulan17'" @click="showPassword=!showPassword"></span>
-						</div>
-					</div>
+	<div class="login-container">
+		<div class="login-card animate__animated animate__fadeInUp">
+			<div class="title-container">
+				<h3>水径小区外卖管理系统</h3>
+			</div>
+			<el-form class="login-form" ref="rulesForm" :model="rulesForm">
+				
+				<div v-if="loginType==1" class="form-item">
+					<el-input 
+						prefix-icon="el-icon-user" 
+						placeholder="请输入账号" 
+						v-model="rulesForm.username"
+						clearable>
+					</el-input>
+				</div>
+				
+				<div v-if="loginType==1" class="form-item">
+					<el-input 
+						prefix-icon="el-icon-lock" 
+						placeholder="请输入密码" 
+						v-model="rulesForm.password" 
+						show-password
+						clearable>
+					</el-input>
+				</div>
 
-					<div class="list-item " v-if="roles.length>1">
-						<div class="lable">
+				<div class="form-item role-select" v-if="roles.length>1">
+					<el-radio-group v-model="rulesForm.role">
+						<el-radio 
+							v-if="loginType==1||(loginType==2&&item.roleName!='管理员')" 
+							v-for="item in roles" 
+							:key="item.roleName" 
+							:label="item.roleName">
+							{{item.roleName}}
+						</el-radio>
+					</el-radio-group>
+				</div>
 
-						</div>
-						<div prop="loginInRole" class="list-type">
-							<el-radio v-if="loginType==1||(loginType==2&&item.roleName!='管理员')" v-for="item in roles" v-bind:key="item.roleName" v-model="rulesForm.role" :label="item.roleName">{{item.roleName}}</el-radio>
-						</div>
-					</div>
-
-
-					<div class="login-btn">
-						<div class="login-btn1">
-							<el-button v-if="loginType==1" type="primary" @click="login()" class="loginInBt">登录</el-button>
-						</div>
-						<div class="login-btn2">
-							<el-button type="primary" @click="register('waimaiyuan')" class="register">
-								注册外卖员							</el-button>
-						</div>
-						<div class="login-btn3">
-						</div>
-					</div>
+				<div class="login-btn">
+					<el-button v-if="loginType==1" type="primary" class="btn-login" @click="login()">登录</el-button>
+					<el-button type="text" class="btn-register" @click="register('waimaiyuan')">注册外卖员</el-button>
 				</div>
 			</el-form>
 		</div>
 	</div>
 </template>
+
 <script>
 	import 'animate.css'
 	import menu from "@/utils/menu";
@@ -145,240 +145,100 @@
 <style lang="scss" scoped>
 .login-container {
 	min-height: 100vh;
-	position: relative;
-	background-repeat: no-repeat;
-	background-position: center center;
-	background-size: cover;
-	background: url(https://www.51ldb.com/picture/b6bb72f1-48d2-47dc-832a-997ebc8b5b44.jpeg);
-	background-repeat: no-repeat;
-	overflow: hidden;
-	background-size: cover;
-	background: url(https://www.51ldb.com/picture/b6bb72f1-48d2-47dc-832a-997ebc8b5b44.jpeg);
-	display: flex;
 	width: 100%;
-	min-height: 100vh;
+	display: flex;
 	justify-content: center;
 	align-items: center;
-	background-position: center center;
+	background: linear-gradient(135deg, #1890ff 0%, #36cfc9 100%);
+	background-size: cover;
+	position: relative;
+	overflow: hidden;
+}
 
-	.login_form {
-		padding: 30px 60px 20px;
+.login-card {
+	background: #ffffff;
+	width: 450px;
+	padding: 50px 40px;
+	border-radius: 8px;
+	box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+	text-align: center;
+}
+
+.title-container {
+	margin-bottom: 40px;
+	h3 {
 		margin: 0;
-		z-index: 1000;
-		display: flex;
-		min-height: 48vh;
-		flex-wrap: wrap;
-		border-radius: 0;
-		box-shadow: inset 0px 0px 0px 0px #000;
-		flex-direction: column;
-		background: rgba(255,255,255,.9);
-		width: 600px;
-		align-items: flex-start;
-		position: relative;
-		height: auto;
-		.login_form2 {
-			flex-direction: column;
-			display: flex;
-			width: 100%;
-		}
-		.title-container {
-			padding: 0 0;
-			margin: 0 0 20px 0;
-			color: #000;
-			background: none;
-			font-weight: 600;
-			width: 100%;
-			font-size: 22px;
-			line-height: 30px;
-			text-align: center;
-		}
-		.list-item {
-			padding: 0;
-			margin: 0 0 10px;
-			display: flex;
-			width: 100%;
-			align-items: center;
-			flex-wrap: wrap;
-			.lable {
-				color: #A40000;
-				font-weight: bold;
-				width: 100%;
-				font-size: 15px;
-				line-height: 30px;
-				text-align: left;
-			}
-			input {
-				border: 2px solid #D8D8D8;
-				border-radius: 5px;
-				padding: 0 10px;
-				color: #666;
-				width: 100%;
-				font-size: 14px;
-				height: 44px;
-			}
-			input:focus {
-				border: 2px solid #A40000;
-				border-radius: 5px;
-				padding: 0 10px;
-				color: #000;
-				width: 100%;
-				font-size: 14px;
-				height: 44px;
-			}
-			.password-box {
-				display: flex;
-				width: 100%;
-				position: relative;
-				align-items: center;
-				input {
-					border: 2px solid #D8D8D8;
-					border-radius: 5px;
-					padding: 0 10px;
-					color: #666;
-					width: 100%;
-					font-size: 14px;
-					height: 44px;
-				}
-				input:focus {
-					border: 2px solid #A40000;
-					border-radius: 5px;
-					padding: 0 10px;
-					color: #000;
-					width: 100%;
-					font-size: 14px;
-					height: 44px;
-				}
-				.iconfont {
-					cursor: pointer;
-					z-index: 1;
-					color: #000;
-					top: 0;
-					font-size: 16px;
-					line-height: 44px;
-					position: absolute;
-					right: 5px;
-				}
-			}
-			input::placeholder {
-				color: #999;
-				font-size: 16px;
-			}
-		}
-		.list-type {
-			padding: 0;
-			margin: 0;
-			background: none;
-			width: 100%;
-			line-height: 24px;
-			height: auto;
-			/deep/ .el-radio__input .el-radio__inner {
-				background: rgba(53, 53, 53, 0);
-				border-color: #666;
-			}
-			/deep/ .el-radio__input.is-checked .el-radio__inner {
-				background: #0d6efd;
-				border-color: #0d6efd;
-			}
-			/deep/ .el-radio__label {
-				padding: 0 10px;
-				color: #000;
-				display: inline-block;
-				font-size: 16px;
-				border-color: transparent;
-				border-width: 0px 0 0;
-				line-height: 40px;
-				border-style: solid;
-				height: 40px;
-			}
-			/deep/ .el-radio__input.is-checked+.el-radio__label {
-				padding: 0 10px;
-				color: #A40000;
-				display: inline-block;
-				font-size: 16px;
-				border-color: #A40000;
-				border-width: 0px 0 0;
-				line-height: 40px;
-				border-style: solid;
-				height: 40px;
-			}
-		}
-		.login-btn {
-			border: 1px solid #D8D8D8;
-			border-radius: 5px;
-			padding: 20px 50px 0;
-			margin: 0px auto 20px;
-			display: flex;
-			width: 100%;
-			justify-content: center;
-			align-items: center;
-			flex-wrap: wrap;
-			.login-btn1 {
-				width: 25%;
-			}
-			.login-btn2 {
-				display: flex;
-				width: 100%;
-				justify-content: center;
-				align-items: center;
-				flex-wrap: wrap;
-				order: 2;
-			}
-			.login-btn3 {
-				padding: 0 0 10px;
-				width: 100%;
-				order: 1;
-			}
-			.loginInBt {
-				border: 0px solid rgba(0, 0, 0, 1);
-				cursor: pointer;
-				border-radius: 4px;
-				padding: 0 10px;
-				margin: 0 0 10px;
-				color: #fff;
-				background: #A40000;
-				font-weight: 600;
-				width: 100%;
-				font-size: 24px;
-				min-width: 68px;
-				height: 50px;
-			}
-			.loginInBt:hover {
-				opacity: 0.8;
-			}
-			.register {
-				border: 0px solid rgba(0, 0, 0, 1);
-				cursor: pointer;
-				border-radius: 5px;
-				padding: 0 10px;
-				margin: 0 20px 20px 0;
-				color: #fff;
-				background: #A40000;
-				width: 30%;
-				font-size: 16px;
-				height: 40px;
-			}
-			.register:hover {
-				opacity: 0.8;
-			}
-			.forget {
-				border: 0;
-				cursor: pointer;
-				border-radius: 0;
-				padding: 0;
-				margin: 0 10px 10px 0;
-				color: #000;
-				background: none;
-				width: 100%;
-				font-size: 16px;
-				text-align: center;
-				height: 34px;
-			}
-			.forget:hover {
-				color: #A40000;
-				opacity: 1;
-			}
+		color: #1890ff;
+		font-size: 28px;
+		font-weight: 600;
+		letter-spacing: 1px;
+	}
+}
+
+.form-item {
+	margin-bottom: 25px;
+}
+
+.role-select {
+	text-align: left;
+	margin-bottom: 30px;
+	::v-deep  .el-radio {
+		margin-right: 20px;
+		margin-bottom: 10px;
+		.el-radio__label {
+			font-size: 14px;
+			padding-left: 8px;
 		}
 	}
 }
 
+.login-btn {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	
+	.btn-login {
+		width: 100%;
+		padding: 12px 0;
+		font-size: 16px;
+		background: #1890ff;
+		border-color: #1890ff;
+		border-radius: 4px;
+		font-weight: 500;
+		letter-spacing: 2px;
+		transition: all 0.3s;
+		
+		&:hover {
+			background: #40a9ff;
+			border-color: #40a9ff;
+			transform: translateY(-1px);
+			box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+		}
+	}
+
+	.btn-register {
+		margin-top: 15px;
+		color: #666;
+		font-size: 14px;
+		&:hover {
+			color: #1890ff;
+		}
+	}
+}
+
+::v-deep  .el-input__inner {
+	height: 45px;
+	line-height: 45px;
+	border-radius: 4px;
+	border: 1px solid #dcdfe6;
+	&:focus {
+		border-color: #1890ff;
+	}
+}
+
+::v-deep  .el-input__icon {
+	line-height: 45px;
+	font-size: 16px;
+	color: #909399;
+}
 </style>

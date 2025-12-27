@@ -26,35 +26,35 @@
 							<el-option v-for="(item,index) in churuzhuangtaiOptions" v-bind:key="index" :label="item" :value="item"></el-option>
 						</el-select>
 					</div>
-					<el-button class="search" type="success" @click="search()">
+					<el-button class="search" type="primary" @click="search()">
 						<span class="icon iconfont icon-fangdajing07" :style='{"margin":"0 2px","fontSize":"16px","color":"#fff","height":"40px"}'></span>
 						查询
 					</el-button>
 				</el-row>
 
 				<el-row class="actions" :style='{"padding":"0","margin":"10px 0","flexWrap":"wrap","background":"none","display":"flex"}'>
-					<el-button class="add" v-if="isAuth('churujilu','新增')" type="success" @click="addOrUpdateHandler()">
+					<el-button class="add" v-if="isAuth('churujilu','新增')" type="primary" @click="addOrUpdateHandler()">
 						<span class="icon iconfont icon-tianjia19" :style='{"margin":"0 2px","fontSize":"16px","color":"#fff","height":"34px"}'></span>
 						新增
 					</el-button>
 					<el-button class="del" v-if="isAuth('churujilu','删除')" :disabled="dataListSelections.length?false:true" type="danger" @click="deleteHandler()">
-						<span class="icon iconfont icon-shanchu12" :style='{"margin":"0 2px","fontSize":"16px","color":"#A40000","height":"34px"}'></span>
+						<span class="icon iconfont icon-shanchu12" :style='{"margin":"0 2px","fontSize":"16px","color":"#1890ff","height":"34px"}'></span>
 						删除
 					</el-button>
 
 
 					<download-excel v-if="isAuth('churujilu','导出')" class="export-excel-wrapper" :data = "dataList" :fields = "json_fields" name = "出入记录.xls">
 						<!-- 导出excel -->
-						<el-button class="btn18" type="success">
+						<el-button class="btn18" type="primary">
 							<span class="icon iconfont icon-xihuan" :style='{"margin":"0 2px","fontSize":"14px","color":"#fff","display":"none","height":"34px"}'></span>
 							导出
 						</el-button>
 					</download-excel>
-					<el-button class="btn18" v-if="isAuth('churujilu','出入统计')" type="success" @click="chartDialog1()">
+					<el-button class="btn18" v-if="isAuth('churujilu','出入统计')" type="primary" @click="chartDialog1()">
 						<span class="icon iconfont icon-xihuan" :style='{"margin":"0 2px","fontSize":"14px","color":"#fff","display":"none","height":"34px"}'></span>
 						出入统计
 					</el-button>
-					<el-button class="btn18" v-if="isAuth('churujilu','每日出入人数统计')" type="success" @click="chartDialog2()">
+					<el-button class="btn18" v-if="isAuth('churujilu','每日出入人数统计')" type="primary" @click="chartDialog2()">
 						<span class="icon iconfont icon-xihuan" :style='{"margin":"0 2px","fontSize":"14px","color":"#fff","display":"none","height":"34px"}'></span>
 						每日出入人数统计
 					</el-button>
@@ -150,11 +150,11 @@
 					</el-table-column>
 					<el-table-column width="300" label="操作">
 						<template slot-scope="scope">
-							<el-button class="view" v-if=" isAuth('churujilu','查看')" type="success" @click="addOrUpdateHandler(scope.row.id,'info')">
+							<el-button class="view" v-if=" isAuth('churujilu','查看')" type="primary" @click="addOrUpdateHandler(scope.row.id,'info')">
 								<span class="icon iconfont icon-xihuan" :style='{"margin":"0 2px","fontSize":"14px","color":"#fff","display":"none","height":"40px"}'></span>
 								查看
 							</el-button>
-							<el-button class="edit" v-if=" isAuth('churujilu','修改') " type="success" @click="addOrUpdateHandler(scope.row.id)">
+							<el-button class="edit" v-if=" isAuth('churujilu','修改') " type="primary" @click="addOrUpdateHandler(scope.row.id)">
 								<span class="icon iconfont icon-xihuan" :style='{"margin":"0 2px","fontSize":"14px","color":"#fff","display":"none","height":"40px"}'></span>
 								修改
 							</el-button>
@@ -599,7 +599,7 @@
 	.center-form-pv .el-input {
 		width: 100%;
 	}
-	.center-form-pv .el-input /deep/ .el-input__inner {
+	.center-form-pv .el-input ::v-deep  .el-input__inner {
 		border: 1px solid #ccc;
 		border-radius: 5px;
 		padding: 0 12px;
@@ -611,7 +611,7 @@
 	.center-form-pv .el-select {
 		width: 100%;
 	}
-	.center-form-pv .el-select /deep/ .el-input__inner {
+	.center-form-pv .el-select ::v-deep  .el-input__inner {
 		border: 1px solid #ccc;
 		border-radius: 5px;
 		padding: 0 12px;
@@ -624,7 +624,7 @@
 		width: 100%;
 	}
 	
-	.center-form-pv .el-date-editor /deep/ .el-input__inner {
+	.center-form-pv .el-date-editor ::v-deep  .el-input__inner {
 		border: 1px solid #ccc;
 		border-radius: 5px;
 		padding: 0 10px 0 30px;
@@ -640,7 +640,7 @@
 		border-radius: 5px;
 		padding: 0 10px;
 		color: #fff;
-		background: #A40000;
+		background: #1890ff;
 		width: auto;
 		font-size: 16px;
 		height: 34px;
@@ -657,7 +657,7 @@
 		padding: 0 15px;
 		margin: 5px;
 		color: #fff;
-		background: #A40000;
+		background: #1890ff;
 		width: auto;
 		font-size: 16px;
 		height: 38px;
@@ -668,12 +668,12 @@
 	}
 	
 	.center-form-pv .actions .del {
-		border: 1px solid #A40000;
+		border: 1px solid #1890ff;
 		cursor: pointer;
 		border-radius: 5px;
 		padding: 0 15px;
 		margin: 5px;
-		color: #A40000;
+		color: #1890ff;
 		background: #fff;
 		width: auto;
 		font-size: 16px;
@@ -685,12 +685,12 @@
 	}
 	
 	.center-form-pv .actions .statis {
-		border: 1px solid #A40000;
+		border: 1px solid #1890ff;
 		cursor: pointer;
 		border-radius: 5px;
 		padding: 0 15px;
 		margin: 5px;
-		color: #A40000;
+		color: #1890ff;
 		background: #fff;
 		width: auto;
 		font-size: 16px;
@@ -702,12 +702,12 @@
 	}
 	
 	.center-form-pv .actions .btn18 {
-		border: 1px solid #A40000;
+		border: 1px solid #1890ff;
 		cursor: pointer;
 		border-radius: 5px;
 		padding: 0 15px;
 		margin: 5px;
-		color: #A40000;
+		color: #1890ff;
 		background: #fff;
 		width: auto;
 		font-size: 16px;
@@ -719,30 +719,30 @@
 	}
 	
 	// table
-	.el-table /deep/ .el-table__header-wrapper thead {
+	.el-table ::v-deep  .el-table__header-wrapper thead {
 		border-radius: 30px;
 		color: #fff;
 		font-weight: 500;
 		width: 100%;
 	}
 	
-	.el-table /deep/ .el-table__header-wrapper thead tr {
+	.el-table ::v-deep  .el-table__header-wrapper thead tr {
 		border-radius: 30px;
 		padding: 0 10px;
 		overflow: hidden;
 		background: #fff;
 	}
 	
-	.el-table /deep/ .el-table__header-wrapper thead tr th {
+	.el-table ::v-deep  .el-table__header-wrapper thead tr th {
 		padding: 15px 0;
-		background: #A40000;
+		background: #1890ff;
 		border-color: #eee;
 		border-width: 0 0px 1px 0;
 		border-style: solid;
 		text-align: left;
 	}
 
-	.el-table /deep/ .el-table__header-wrapper thead tr th .cell {
+	.el-table ::v-deep  .el-table__header-wrapper thead tr th .cell {
 		padding: 0 0 0 5px;
 		word-wrap: normal;
 		color: #fff;
@@ -761,15 +761,15 @@
 	}
 
 	
-	.el-table /deep/ .el-table__body-wrapper tbody {
+	.el-table ::v-deep  .el-table__body-wrapper tbody {
 		width: 100%;
 	}
 
-	.el-table /deep/ .el-table__body-wrapper tbody tr {
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr {
 		background: #fff;
 	}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td {
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td {
 		padding: 4px 0;
 		color: #333;
 		background: #fff;
@@ -781,17 +781,17 @@
 	}
 	
 		
-	.el-table /deep/ .el-table__body-wrapper tbody tr:hover td {
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr:hover td {
 		padding: 4px 0;
 		color: #333;
-		background: #A4000030;
+		background: #1890ff30;
 		border-color: #9E9E9E;
 		border-width: 0 0px 1px 0;
 		border-style: solid;
 		text-align: left;
 	}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td {
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td {
 		padding: 4px 0;
 		color: #333;
 		background: #fff;
@@ -802,7 +802,7 @@
 		text-align: left;
 	}
 
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .cell {
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td .cell {
 		padding: 0 0 0 5px;
 		overflow: hidden;
 		word-break: break-all;
@@ -812,82 +812,82 @@
 		text-overflow: ellipsis;
 	}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .view {
-		border: 1px solid #A40000;
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td .view {
+		border: 1px solid #1890ff;
 		cursor: pointer;
 		border-radius: 5px;
 		padding: 0 20px;
 		margin: 0 5px 5px 0;
-		color: #A40000;
+		color: #1890ff;
 		background: #fff;
 		width: auto;
 		font-size: 14px;
 		height: 34px;
 	}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .view:hover {
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td .view:hover {
 		opacity: 0.8;
 	}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .add {
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td .add {
 	}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .add:hover {
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td .add:hover {
 	}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .edit {
-		border: 1px solid #A40000;
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td .edit {
+		border: 1px solid #1890ff;
 		cursor: pointer;
 		border-radius: 5px;
 		padding: 0 20px;
 		margin: 0 5px 5px 0;
-		color: #A40000;
+		color: #1890ff;
 		background: #fff;
 		width: auto;
 		font-size: 14px;
 		height: 34px;
 	}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .edit:hover {
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td .edit:hover {
 		opacity: 0.8;
 	}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .del {
-		border: 1px solid #A40000;
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td .del {
+		border: 1px solid #1890ff;
 		cursor: pointer;
 		border-radius: 5px;
 		padding: 0 20px;
 		margin: 0 5px 5px 0;
-		color: #A40000;
+		color: #1890ff;
 		background: #fff;
 		width: auto;
 		font-size: 14px;
 		height: 34px;
 	}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .del:hover {
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td .del:hover {
 		opacity: 0.8;
 	}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .btn8 {
-		border: 1px solid #A40000;
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td .btn8 {
+		border: 1px solid #1890ff;
 		cursor: pointer;
 		border-radius: 5px;
 		padding: 0 20px;
 		margin: 0 5px 5px 0;
-		color: #A40000;
+		color: #1890ff;
 		background: #fff;
 		width: auto;
 		font-size: 14px;
 		height: 34px;
 	}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .btn8:hover {
+	.el-table ::v-deep  .el-table__body-wrapper tbody tr td .btn8:hover {
 		opacity: 0.8;
 	}
 	
 	// pagination
-	.main-content .el-pagination /deep/ .el-pagination__total {
+	.main-content .el-pagination ::v-deep  .el-pagination__total {
 		margin: 0 10px 0 0;
 		color: #666;
 		font-weight: 400;
@@ -898,7 +898,7 @@
 		height: 48px;
 	}
 	
-	.main-content .el-pagination /deep/ .btn-prev {
+	.main-content .el-pagination ::v-deep  .btn-prev {
 		border: none;
 		border-radius: 2px;
 		padding: 0;
@@ -913,7 +913,7 @@
 		height: 48px;
 	}
 	
-	.main-content .el-pagination /deep/ .btn-next {
+	.main-content .el-pagination ::v-deep  .btn-next {
 		border: none;
 		border-radius: 2px;
 		padding: 0;
@@ -928,7 +928,7 @@
 		height: 48px;
 	}
 	
-	.main-content .el-pagination /deep/ .btn-prev:disabled {
+	.main-content .el-pagination ::v-deep  .btn-prev:disabled {
 		border: none;
 		cursor: not-allowed;
 		border-radius: 2px;
@@ -943,7 +943,7 @@
 		height: 48px;
 	}
 	
-	.main-content .el-pagination /deep/ .btn-next:disabled {
+	.main-content .el-pagination ::v-deep  .btn-next:disabled {
 		border: none;
 		cursor: not-allowed;
 		border-radius: 2px;
@@ -958,14 +958,14 @@
 		height: 48px;
 	}
 
-	.main-content .el-pagination /deep/ .el-pager {
+	.main-content .el-pagination ::v-deep  .el-pager {
 		padding: 0;
 		margin: 0;
 		display: inline-block;
 		vertical-align: top;
 	}
 
-	.main-content .el-pagination /deep/ .el-pager .number {
+	.main-content .el-pagination ::v-deep  .el-pager .number {
 		cursor: pointer;
 		border-radius: 2px;
 		padding: 0 20px;
@@ -980,7 +980,7 @@
 		height: 56px;
 	}
 	
-	.main-content .el-pagination /deep/ .el-pager .number:hover {
+	.main-content .el-pagination ::v-deep  .el-pager .number:hover {
 		cursor: pointer;
 		border-radius: 2px;
 		padding: 0 20px;
@@ -995,7 +995,7 @@
 		height: 56px;
 	}
 	
-	.main-content .el-pagination /deep/ .el-pager .number.active {
+	.main-content .el-pagination ::v-deep  .el-pager .number.active {
 		cursor: default;
 		border-radius: 2px;
 		padding: 0 20px;
@@ -1010,7 +1010,7 @@
 		height: 56px;
 	}
 	
-	.main-content .el-pagination /deep/ .el-pagination__sizes {
+	.main-content .el-pagination ::v-deep  .el-pagination__sizes {
 		display: inline-block;
 		vertical-align: top;
 		font-size: 16px;
@@ -1018,13 +1018,13 @@
 		height: 48px;
 	}
 	
-	.main-content .el-pagination /deep/ .el-pagination__sizes .el-input {
+	.main-content .el-pagination ::v-deep  .el-pagination__sizes .el-input {
 		margin: 0 5px;
 		width: 100px;
 		position: relative;
 	}
 	
-	.main-content .el-pagination /deep/ .el-pagination__sizes .el-input .el-input__inner {
+	.main-content .el-pagination ::v-deep  .el-pagination__sizes .el-input .el-input__inner {
 		border: 1px solid #DCDFE6;
 		cursor: pointer;
 		padding: 0 25px 0 8px;
@@ -1040,14 +1040,14 @@
 		height: 28px;
 	}
 	
-	.main-content .el-pagination /deep/ .el-pagination__sizes .el-input span.el-input__suffix {
+	.main-content .el-pagination ::v-deep  .el-pagination__sizes .el-input span.el-input__suffix {
 		top: 0;
 		position: absolute;
 		right: 0;
 		height: 100%;
 	}
 	
-	.main-content .el-pagination /deep/ .el-pagination__sizes .el-input .el-input__suffix .el-select__caret {
+	.main-content .el-pagination ::v-deep  .el-pagination__sizes .el-input .el-input__suffix .el-select__caret {
 		cursor: pointer;
 		color: #C0C4CC;
 		width: 25px;
@@ -1056,7 +1056,7 @@
 		text-align: center;
 	}
 	
-	.main-content .el-pagination /deep/ .el-pagination__jump {
+	.main-content .el-pagination ::v-deep  .el-pagination__jump {
 		margin: 0 0 0 24px;
 		color: #606266;
 		display: inline-block;
@@ -1066,7 +1066,7 @@
 		height: 48px;
 	}
 	
-	.main-content .el-pagination /deep/ .el-pagination__jump .el-input {
+	.main-content .el-pagination ::v-deep  .el-pagination__jump .el-input {
 		border-radius: 3px;
 		padding: 0 2px;
 		margin: 0 2px;
@@ -1079,7 +1079,7 @@
 		height: 28px;
 	}
 	
-	.main-content .el-pagination /deep/ .el-pagination__jump .el-input .el-input__inner {
+	.main-content .el-pagination ::v-deep  .el-pagination__jump .el-input .el-input__inner {
 		border: 1px solid #DCDFE6;
 		cursor: pointer;
 		padding: 0 3px;
@@ -1097,12 +1097,12 @@
 	
 	// list one
 	.one .list1-view {
-		border: 1px solid #A40000;
+		border: 1px solid #1890ff;
 		cursor: pointer;
 		border-radius: 5px;
 		padding: 0 20px;
 		margin: 0 5px 5px 0;
-		color: #A40000;
+		color: #1890ff;
 		background: #fff;
 		width: auto;
 		font-size: 14px;
@@ -1114,12 +1114,12 @@
 	}
 	
 	.one .list1-edit {
-		border: 1px solid #A40000;
+		border: 1px solid #1890ff;
 		cursor: pointer;
 		border-radius: 5px;
 		padding: 0 20px;
 		margin: 0 5px 5px 0;
-		color: #A40000;
+		color: #1890ff;
 		background: #fff;
 		width: auto;
 		font-size: 14px;
@@ -1131,12 +1131,12 @@
 	}
 	
 	.one .list1-del {
-		border: 1px solid #A40000;
+		border: 1px solid #1890ff;
 		cursor: pointer;
 		border-radius: 5px;
 		padding: 0 20px;
 		margin: 0 5px 5px 0;
-		color: #A40000;
+		color: #1890ff;
 		background: #fff;
 		width: auto;
 		font-size: 14px;
@@ -1148,12 +1148,12 @@
 	}
 	
 	.one .list1-btn8 {
-		border: 1px solid #A40000;
+		border: 1px solid #1890ff;
 		cursor: pointer;
 		border-radius: 5px;
 		padding: 0 20px;
 		margin: 0 5px 5px 0;
-		color: #A40000;
+		color: #1890ff;
 		background: #fff;
 		width: auto;
 		font-size: 14px;
@@ -1172,7 +1172,7 @@
 		align-items: center;
 		height: 30px;
 	}
-	.main-content .el-table .el-switch /deep/ .el-switch__label--left {
+	.main-content .el-table .el-switch ::v-deep  .el-switch__label--left {
 		cursor: pointer;
 		margin: 0 10px 0 0;
 		color: #333;
@@ -1183,7 +1183,7 @@
 		transition: .2s;
 		height: 30px;
 	}
-	.main-content .el-table .el-switch /deep/ .el-switch__label--right {
+	.main-content .el-table .el-switch ::v-deep  .el-switch__label--right {
 		cursor: pointer;
 		margin: 0 0 0 10px;
 		color: #333;
@@ -1194,7 +1194,7 @@
 		transition: .2s;
 		height: 30px;
 	}
-	.main-content .el-table .el-switch /deep/ .el-switch__core {
+	.main-content .el-table .el-switch ::v-deep  .el-switch__core {
 		border: 1px solid #75c0d6;
 		cursor: pointer;
 		border-radius: 15px;
@@ -1206,7 +1206,7 @@
 		transition: border-color .3s,background-color .3s;
 		height: 20px;
 	}
-	.main-content .el-table .el-switch /deep/ .el-switch__core::after {
+	.main-content .el-table .el-switch ::v-deep  .el-switch__core::after {
 		border-radius: 100%;
 		top: 1px;
 		left: 1px;
@@ -1216,19 +1216,19 @@
 		transition: all .3s;
 		height: 16px;
 	}
-	.main-content .el-table .el-switch.is-checked /deep/ .el-switch__core::after {
+	.main-content .el-table .el-switch.is-checked ::v-deep  .el-switch__core::after {
 		margin: 0 0 0 -18px;
 		left: 100%;
 	}
 	
-	.main-content .el-table .el-rate /deep/ .el-rate__item {
+	.main-content .el-table .el-rate ::v-deep  .el-rate__item {
 		cursor: pointer;
 		display: inline-block;
 		vertical-align: middle;
 		font-size: 0;
 		position: relative;
 	}
-	.main-content .el-table .el-rate /deep/ .el-rate__item .el-rate__icon {
+	.main-content .el-table .el-rate ::v-deep  .el-rate__item .el-rate__icon {
 		margin: 0 3px;
 		display: inline-block;
 		font-size: 18px;

@@ -1,31 +1,32 @@
 <template>
 	<div class="navbar">
-		<div class="title">
-			<el-image class="title-img" src="http://codegen.caihongy.cn/20241010/f7c0d077101c4a47910624f74cb38080.png" fit="cover" />
-			<span class="title-name">{{this.$project.projectName}}</span>
+		<div class="header-left">
+            <!-- Left side content if needed (e.g. collapse trigger) -->
 		</div>
-		<el-dropdown class="dropdown-box" @command="handleCommand" trigger="click">
-			<div class="el-dropdown-link">
-				<el-image v-if="user" :src="avatar?this.$base.url + avatar : require('@/assets/img/avator.png')" fit="cover"></el-image>
-				<span class="label">欢迎您，</span>
-				<span class="nickname">{{this.$storage.get('adminName')}}</span>
-				<span class="icon iconfont icon-xiala"></span>
-			</div>
-			<el-dropdown-menu class="top-el-dropdown-menu" slot="dropdown">
-				<el-dropdown-item class="item1" :command="''">
-					<span class="icon iconfont icon-home19"></span>
-					首页
-				</el-dropdown-item>
-				<el-dropdown-item class="item2" :command="'center'">
-					<span class="icon iconfont icon-touxiang03"></span>
-					个人中心
-				</el-dropdown-item>
-				<el-dropdown-item class="item4" :command="'logout'">
-					<span class="icon iconfont icon-fanhui13"></span>
-					退出登录
-				</el-dropdown-item>
-			</el-dropdown-menu>
-		</el-dropdown>
+
+		<div class="header-right">
+            <el-dropdown class="avatar-container" @command="handleCommand" trigger="click">
+                <div class="avatar-wrapper">
+                    <el-image v-if="user" :src="avatar?this.$base.url + avatar : require('@/assets/img/avator.png')" fit="cover" class="user-avatar"></el-image>
+                    <div class="user-info">
+                        <span class="welcome">欢迎您，</span>
+                        <span class="username">{{this.$storage.get('adminName')}}</span>
+                        <i class="el-icon-caret-bottom"></i>
+                    </div>
+                </div>
+                <el-dropdown-menu slot="dropdown" class="user-dropdown">
+                    <el-dropdown-item command="">
+                        <i class="el-icon-s-home"></i> 首页
+                    </el-dropdown-item>
+                    <el-dropdown-item command="center">
+                        <i class="el-icon-user"></i> 个人中心
+                    </el-dropdown-item>
+                    <el-dropdown-item divided command="logout">
+                        <i class="el-icon-switch-button"></i> 退出登录
+                    </el-dropdown-item>
+                </el-dropdown-menu>
+            </el-dropdown>
+		</div>
 	</div>
 </template>
 
@@ -106,128 +107,64 @@
 
 <style lang="scss" scoped>
 	.navbar {
-		.title {
-			top: 10px;
-			left: 20px;
-			display: block;
-			position: absolute;
-			.title-img {
-				border-radius: 100%;
-				top: 16px;
-				left: 16px;
-				object-fit: cover;
-				width: 12px;
-				position: absolute;
-				height: 12px;
-			}
-			.title-name {
-				border-radius: 30px;
-				padding: 0 40px;
-				color: #fff;
-				background: #A40000;
-				font-weight: 600;
-				font-size: 26px;
-				line-height: 44px;
-				float: left;
-			}
-		}
-		.dropdown-box {
-			color: inherit;
+        height: 100%;
+        overflow: hidden;
+        position: relative;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0; 
+	}
+    
+    .header-right {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        margin-right: 0; 
+    }
+
+	.avatar-container {
+        cursor: pointer;
+        margin-right: 10px;
+        
+		.avatar-wrapper {
 			display: flex;
-			font-size: inherit;
-			right: 20px;
-			.el-dropdown-link {
-				display: flex;
-				align-items: center;
-				.el-image {
-					border-radius: 100%;
-					margin: 0 10px;
-					object-fit: cover;
-					display: inline-block;
-					width: 42px;
-					height: 42px;
-				}
-				.label {
-					color: inherit;
-					display: none;
-					font-size: inherit;
-					line-height: 32px;
-				}
-				.nickname {
-					color: inherit;
-					font-size: inherit;
-					line-height: 32px;
-				}
-				.iconfont {
-					margin: 0 0 0 5px;
-					color: #000;
-					font-size: 14px;
-				}
+			align-items: center;
+            
+			.user-avatar {
+                width: 40px;
+                height: 40px;
+				border-radius: 50%;
+                margin-right: 10px;
+                border: 1px solid #f0f0f0;
 			}
-			.top-el-dropdown-menu {
-				border: 1px solid #EBEEF5;
-				border-radius: 4px;
-				padding: 10px 0;
-				box-shadow: 0 2px 12px 0 rgba(0,0,0,.1);
-				margin: 18px 0;
-				background: #FFF;
-				li.el-dropdown-menu__item.item1 {
-					cursor: pointer;
-					padding: 0 20px;
-					margin: 0;
-					outline: 0;
-					color: #606266;
-					background: #fff;
-					font-size: 14px;
-					line-height: 36px;
-					list-style: none;
-					.iconfont {
-						margin: 0 4px 0 0;
-							color: #000;
-							font-size: 14px;
-						}
-				}
-				li.el-dropdown-menu__item.item1:hover {
-					background: #ecf5ff;
-				}
-				li.el-dropdown-menu__item.item2 {
-					cursor: pointer;
-					padding: 0 20px;
-					margin: 0;
-					outline: 0;
-					color: #606266;
-					background: #fff;
-					font-size: 14px;
-					line-height: 36px;
-					list-style: none;
-					.iconfont {
-						margin: 0 4px 0 0;
-							color: #000;
-							font-size: 14px;
-						}
-				}
-				li.el-dropdown-menu__item.item2:hover {
-					background: #ecf5ff;
-				}
-				li.el-dropdown-menu__item.item4 {
-					cursor: pointer;
-					padding: 0 20px;
-					margin: 0;
-					color: #606266;
-					background: #fff;
-					font-size: 14px;
-					line-height: 36px;
-					list-style: none;
-					.iconfont {
-						margin: 0 4px 0 0;
-						color: #000;
-						font-size: 14px;
-					}
-				}
-				li.el-dropdown-menu__item.item4:hover {
-					background: #ecf5ff;
-				}
+            
+			.user-info {
+                display: flex;
+                align-items: center;
+                font-size: 14px;
+                color: #333;
+                
+                .welcome {
+                    color: #97a8be;
+                    margin-right: 5px;
+                }
+                
+                .username {
+                    font-weight: 600;
+                }
+                
+                .el-icon-caret-bottom {
+                    margin-left: 5px;
+                    font-size: 12px;
+                    color: #999;
+                }
 			}
 		}
 	}
+    
+    .user-dropdown {
+        top: 50px !important;
+    }
 </style>

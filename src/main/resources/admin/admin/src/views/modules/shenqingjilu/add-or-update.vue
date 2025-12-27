@@ -78,15 +78,15 @@
 				</el-form-item>
 			</template>
 			<el-form-item class="btn">
-				<el-button class="btn3"  v-if="type!='info'" type="success" @click="onSubmit">
+				<el-button class="btn3"  v-if="type!='info'" type="primary" @click="onSubmit">
 					<span class="icon iconfont icon-xihuan"></span>
 					提交
 				</el-button>
-				<el-button class="btn4" v-if="type!='info'" type="success" @click="back()">
+				<el-button class="btn4" v-if="type!='info'" type="primary" @click="back()">
 					<span class="icon iconfont icon-xihuan"></span>
 					取消
 				</el-button>
-				<el-button class="btn5" v-if="type=='info'" type="success" @click="back()">
+				<el-button class="btn5" v-if="type=='info'" type="primary" @click="back()">
 					<span class="icon iconfont icon-xihuan"></span>
 					返回
 				</el-button>
@@ -412,14 +412,14 @@
 	.el-date-editor.el-input {
 		width: auto;
 	}
-	.add-update-preview /deep/ .el-form-item {
+	.add-update-preview ::v-deep  .el-form-item {
 		border: 0px solid #eee;
 		padding: 0;
 		margin: 0 0 26px 0;
 		display: inline-block;
 		width: 49%;
 	}
-	.add-update-preview .el-form-item /deep/ .el-form-item__label {
+	.add-update-preview .el-form-item ::v-deep  .el-form-item__label {
 		padding: 0 10px 0 0;
 		color: #9E9E9E;
 		font-weight: 600;
@@ -429,7 +429,7 @@
 		text-align: right;
 	}
 	
-	.add-update-preview .el-form-item /deep/ .el-form-item__content {
+	.add-update-preview .el-form-item ::v-deep  .el-form-item__content {
 		margin-left: 180px;
 	}
 	.add-update-preview .el-form-item span.text {
@@ -446,7 +446,7 @@
 	.add-update-preview .el-input {
 		width: 100%;
 	}
-	.add-update-preview .el-input /deep/ .el-input__inner {
+	.add-update-preview .el-input ::v-deep  .el-input__inner {
 		border: 1px solid #E8E8E8;
 		border-radius: 0px;
 		padding: 0 12px;
@@ -456,7 +456,7 @@
 		min-width: 50%;
 		height: 44px;
 	}
-	.add-update-preview .el-input /deep/ .el-input__inner[readonly="readonly"] {
+	.add-update-preview .el-input ::v-deep  .el-input__inner[readonly="readonly"] {
 		border: 1px solid #E8E8E8;
 		cursor: not-allowed;
 		border-radius: 0px;
@@ -471,7 +471,7 @@
 		text-align: left;
 		width: 100%;
 	}
-	.add-update-preview .el-input-number /deep/ .el-input__inner {
+	.add-update-preview .el-input-number ::v-deep  .el-input__inner {
 		text-align: left;
 		border: 1px solid #E8E8E8;
 		border-radius: 0px;
@@ -482,7 +482,7 @@
 		min-width: 50%;
 		height: 44px;
 	}
-	.add-update-preview .el-input-number /deep/ .is-disabled .el-input__inner {
+	.add-update-preview .el-input-number ::v-deep  .is-disabled .el-input__inner {
 		text-align: left;
 		border: 1px solid #E8E8E8;
 		cursor: not-allowed;
@@ -494,16 +494,16 @@
 		font-size: 16px;
 		height: 44px;
 	}
-	.add-update-preview .el-input-number /deep/ .el-input-number__decrease {
+	.add-update-preview .el-input-number ::v-deep  .el-input-number__decrease {
 		display: none;
 	}
-	.add-update-preview .el-input-number /deep/ .el-input-number__increase {
+	.add-update-preview .el-input-number ::v-deep  .el-input-number__increase {
 		display: none;
 	}
 	.add-update-preview .el-select {
 		width: 100%;
 	}
-	.add-update-preview .el-select /deep/ .el-input__inner {
+	.add-update-preview .el-select ::v-deep  .el-input__inner {
 		border: 1px solid #E8E8E8;
 		border-radius: 0px;
 		padding: 0 12px;
@@ -513,7 +513,7 @@
 		min-width: 50%;
 		height: 44px;
 	}
-	.add-update-preview .el-select /deep/ .is-disabled .el-input__inner {
+	.add-update-preview .el-select ::v-deep  .is-disabled .el-input__inner {
 		border: 1px solid #E8E8E8;
 		cursor: not-allowed;
 		border-radius: 4px;
@@ -527,7 +527,7 @@
 	.add-update-preview .el-date-editor {
 		width: 100%;
 	}
-	.add-update-preview .el-date-editor /deep/ .el-input__inner {
+	.add-update-preview .el-date-editor ::v-deep  .el-input__inner {
 		border: 1px solid #E8E8E8;
 		border-radius: 0px;
 		padding: 0 10px 0 30px;
@@ -537,7 +537,7 @@
 		min-width: 50%;
 		height: 44px;
 	}
-	.add-update-preview .el-date-editor /deep/ .el-input__inner[readonly="readonly"] {
+	.add-update-preview .el-date-editor ::v-deep  .el-input__inner[readonly="readonly"] {
 		border: 1px solid #E8E8E8;
 		cursor: not-allowed;
 		border-radius: 0px;
@@ -555,7 +555,7 @@
 		padding: 0 15px;
 		margin: 0 20px 0 0;
 		color: #fff;
-		background: #A40000;
+		background: #1890ff;
 		width: auto;
 		font-size: 15px;
 		line-height: 44px;
@@ -577,7 +577,7 @@
 		padding: 0 15px;
 		margin: 0 20px 0 0;
 		color: #fff;
-		background: #A40000;
+		background: #1890ff;
 		width: auto;
 		font-size: 15px;
 		line-height: 44px;
@@ -615,7 +615,7 @@
 	.add-update-preview .unBtn:hover {
 		opacity: 0.8;
 	}
-	.add-update-preview /deep/ .el-upload--picture-card {
+	.add-update-preview ::v-deep  .el-upload--picture-card {
 		background: transparent;
 		border: 0;
 		border-radius: 0;
@@ -625,7 +625,7 @@
 		vertical-align: middle;
 	}
 	
-	.add-update-preview /deep/ .upload .upload-img {
+	.add-update-preview ::v-deep  .upload .upload-img {
 		border: 1px solid #E8E8E8;
 		cursor: pointer;
 		border-radius: 0px;
@@ -638,7 +638,7 @@
 		height: 60px;
 	}
 	
-	.add-update-preview /deep/ .el-upload-list .el-upload-list__item {
+	.add-update-preview ::v-deep  .el-upload-list .el-upload-list__item {
 		border: 1px solid #E8E8E8;
 		cursor: pointer;
 		border-radius: 0px;
@@ -651,7 +651,7 @@
 		height: 60px;
 	}
 	
-	.add-update-preview /deep/ .el-upload .el-icon-plus {
+	.add-update-preview ::v-deep  .el-upload .el-icon-plus {
 		border: 1px solid #E8E8E8;
 		cursor: pointer;
 		border-radius: 0px;
@@ -663,13 +663,13 @@
 		text-align: center;
 		height: 60px;
 	}
-	.add-update-preview /deep/ .el-upload__tip {
+	.add-update-preview ::v-deep  .el-upload__tip {
 		color: #666;
 		display: none;
 		font-size: 15px;
 	}
 	
-	.add-update-preview .el-textarea /deep/ .el-textarea__inner {
+	.add-update-preview .el-textarea ::v-deep  .el-textarea__inner {
 		border: 1px solid #E8E8E8;
 		border-radius: 0px;
 		padding: 12px;
@@ -679,7 +679,7 @@
 		font-size: 14px;
 		height: 120px;
 	}
-	.add-update-preview .el-textarea /deep/ .el-textarea__inner[readonly="readonly"] {
+	.add-update-preview .el-textarea ::v-deep  .el-textarea__inner[readonly="readonly"] {
 				border: 1px solid #E8E8E8;
 				cursor: not-allowed;
 				border-radius: 0px;
@@ -700,7 +700,7 @@
 			padding: 0 10px;
 			margin: 0 10px 0 0;
 			color: #fff;
-			background: #A40000;
+			background: #1890ff;
 			width: auto;
 			font-size: 16px;
 			min-width: 130px;

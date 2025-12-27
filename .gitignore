@@ -33,3 +33,10 @@ build/
 ### Custom ###
 kkeep/
 query
+**/node_modules/
+*.log
+upload/
+*.pyc
+__pycache__/
+*.pyc
+.venv/
