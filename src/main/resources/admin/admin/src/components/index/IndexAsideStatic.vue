@@ -243,29 +243,35 @@ export default {
 			.el-menu-vertical-demo>.el-menu-item {
 				cursor: pointer;
 				padding: 0 20px;
-				color: #333;
+				// 文字颜色改为白色
+				color: #FFFFFF;
 				white-space: nowrap;
-				background: #fff;
+				// 背景色改为透明
+				background: transparent;
 				position: relative;
 			}
 			
 			.el-menu-vertical-demo>.el-menu-item:hover {
-				color: #fff;
-				background: blue;
+				// 悬停背景色改为浅蓝色
+				color: #FFFFFF;
+				background: #66B1FF;
 			}
 			
 			.el-menu-vertical-demo .el-submenu ::v-deep  .el-submenu__title {
 				cursor: pointer;
 				padding: 0 20px;
-				color: #333;
+				// 文字颜色改为白色
+				color: #FFFFFF;
 				white-space: nowrap;
-				background: #fff;
+				// 背景色改为透明
+				background: transparent;
 				position: relative;
 			}
 			
 			.el-menu-vertical-demo .el-submenu ::v-deep  .el-submenu__title:hover {
-				color: #fff;
-				background: blue;
+				// 悬停背景色改为浅蓝色
+				color: #FFFFFF;
+				background: #66B1FF;
 			}
 			
 			.el-menu-vertical-demo .el-submenu ::v-deep  .el-submenu__title .el-submenu__icon-arrow {
@@ -291,24 +297,28 @@ export default {
 			
 			.el-menu-vertical-demo .el-submenu ::v-deep  .el-menu .el-menu-item {
 				padding: 0 40px;
-				color: #666;
-				background: #fff;
+				// 文字颜色改为白色
+				color: #FFFFFF;
+				// 子菜单背景色改为深蓝色
+				background: #337ECC;
 				line-height: 50px;
 				height: 50px;
 			}
 			
 			.el-menu-vertical-demo .el-submenu ::v-deep  .el-menu .el-menu-item:hover {
 				padding: 0 40px;
-				color: #fff;
-				background: red;
+				color: #FFFFFF;
+				// 子菜单悬停背景色改为浅蓝色
+				background: #66B1FF;
 				line-height: 50px;
 				height: 50px;
 			}
 			
 			.el-menu-vertical-demo .el-submenu ::v-deep  .el-menu .el-menu-item.is-active {
 				padding: 0 40px;
-				color: #fff;
-				background: blue;
+				color: #FFFFFF;
+				// 子菜单激活背景色改为浅蓝色
+				background: #66B1FF;
 				line-height: 50px;
 				height: 50px;
 			}

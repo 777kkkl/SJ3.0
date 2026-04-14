@@ -115,7 +115,8 @@
 	.sidebar-container {
 		transition: width 0.28s;
 		width: 210px !important;
-		background-color: #304156;
+		// 将背景色改为明亮的蓝色
+		background-color: #409EFF;
 		height: 100%;
 		position: fixed;
 		font-size: 0px;

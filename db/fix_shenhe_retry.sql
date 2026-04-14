@@ -1,0 +1,24 @@
+-- 重新修复审核字段，先清空所有 shhf 再重新设置
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- 先清空所有审核回复
+UPDATE shenqingjilu SET shhf = NULL;
+
+-- 设置 sfsh（是否审核）
+-- ID 1-4, 9-10: 已审核
+-- ID 5-8, 11-16: 待审核
+UPDATE shenqingjilu SET sfsh = 0xE5B7B2E5A6A1E6A0B8 WHERE id IN (1, 2, 3, 4, 9, 10);
+UPDATE shenqingjilu SET sfsh = 0xE5BE85E5AEA1E6A0B8 WHERE id IN (5, 6, 7, 8, 11, 12, 13, 14, 15, 16);
+
+-- 设置 shhf（审核回复）
+UPDATE shenqingjilu SET shhf = 0xE5908CE6848FE8BF9BE9A9BB WHERE id = 1;
+UPDATE shenqingjilu SET shhf = 0xE682A8E79A84E794B3E8AFB7E5B7B2E9809AE8BF87 WHERE id = 2;
+UPDATE shenqingjilu SET shhf = 0xE8AFB7E68CA9E697B6E9858DE98081 WHERE id = 3;
+UPDATE shenqingjilu SET shhf = 0xE6ACB2E8BF9BE585A5E5B08FE58CBAE8AFB7E68F90E5898DE799BBE8AEB0 WHERE id = 4;
+UPDATE shenqingjilu SET shhf = 0xE5908CE6848FE8BF9BE9A9BB WHERE id = 9;
+UPDATE shenqingjilu SET shhf = 0xE682A8E79A84E794B3E8AFB7E5B7B2E9809AE8BF87 WHERE id = 10;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- 验证
+SELECT id, sfsh, shhf FROM shenqingjilu ORDER BY id;

@@ -48,7 +48,8 @@
 					<el-form-item class="list-item" v-if="tableName=='waimaiyuan'">
 						<el-input  v-model="ruleForm.peisongpingtai"  autocomplete="off" placeholder="配送平台" prefix-icon="el-icon-office-building" type="text"  />
 					</el-form-item>
-					<el-form-item class="list-item" v-if="tableName=='waimaiyuan'">
+					<!-- 隐藏信誉情况字段 -->
+					<el-form-item class="list-item" v-if="false">
 						<el-input  v-model.number="ruleForm.xinyuqingkuang" readonly autocomplete="off" placeholder="信誉情况" prefix-icon="el-icon-star-off" type="text"  />
 					</el-form-item>
 					<el-form-item class="list-item" v-if="tableName=='xiaoquguanliyuan'">
@@ -240,10 +241,11 @@ export default {
 				this.$message.error(`配送平台不能为空`);
 				return
 			}
-			if(`waimaiyuan` == this.tableName && this.ruleForm.xinyuqingkuang &&(!this.$validate.isIntNumer(this.ruleForm.xinyuqingkuang))){
+			// 注释掉信誉情况验证，因为字段已隐藏
+			/*if(`waimaiyuan` == this.tableName && this.ruleForm.xinyuqingkuang &&(!this.$validate.isIntNumer(this.ruleForm.xinyuqingkuang)){
 				this.$message.error(`信誉情况应输入整数`);
 				return
-			}
+			}*/
 			if((!this.ruleForm.guanlizhanghao) && `xiaoquguanliyuan` == this.tableName){
 				this.$message.error(`管理账号不能为空`);
 				return

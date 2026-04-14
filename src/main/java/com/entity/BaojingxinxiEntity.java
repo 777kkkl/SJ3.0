@@ -88,6 +88,44 @@ public class BaojingxinxiEntity<T> implements Serializable {
 	private String baojingneirong;
 	
 	/**
+	 * 报警类型
+	 */
+					
+	private String baojingleibie;
+	
+	/**
+	 * 报警级别
+	 */
+					
+	private String baojingjibie;
+	
+	/**
+	 * 报警状态
+	 */
+					
+	private String baojingzhuangtai;
+	
+	/**
+	 * 处理人
+	 */
+					
+	private String chuliren;
+	
+	/**
+	 * 处理时间
+	 */
+				
+	@JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
+	@DateTimeFormat 		
+	private Date chulishijian;
+	
+	/**
+	 * 处理结果
+	 */
+					
+	private String chulijieguo;
+	
+	/**
 	 * 报警时间
 	 */
 				
@@ -185,6 +223,78 @@ public class BaojingxinxiEntity<T> implements Serializable {
 	 */
 	public String getBaojingneirong() {
 		return baojingneirong;
+	}
+	/**
+	 * 设置：报警类型
+	 */
+	public void setBaojingleibie(String baojingleibie) {
+		this.baojingleibie = baojingleibie;
+	}
+	/**
+	 * 获取：报警类型
+	 */
+	public String getBaojingleibie() {
+		return baojingleibie;
+	}
+	/**
+	 * 设置：报警级别
+	 */
+	public void setBaojingjibie(String baojingjibie) {
+		this.baojingjibie = baojingjibie;
+	}
+	/**
+	 * 获取：报警级别
+	 */
+	public String getBaojingjibie() {
+		return baojingjibie;
+	}
+	/**
+	 * 设置：报警状态
+	 */
+	public void setBaojingzhuangtai(String baojingzhuangtai) {
+		this.baojingzhuangtai = baojingzhuangtai;
+	}
+	/**
+	 * 获取：报警状态
+	 */
+	public String getBaojingzhuangtai() {
+		return baojingzhuangtai;
+	}
+	/**
+	 * 设置：处理人
+	 */
+	public void setChuliren(String chuliren) {
+		this.chuliren = chuliren;
+	}
+	/**
+	 * 获取：处理人
+	 */
+	public String getChuliren() {
+		return chuliren;
+	}
+	/**
+	 * 设置：处理时间
+	 */
+	public void setChulishijian(Date chulishijian) {
+		this.chulishijian = chulishijian;
+	}
+	/**
+	 * 获取：处理时间
+	 */
+	public Date getChulishijian() {
+		return chulishijian;
+	}
+	/**
+	 * 设置：处理结果
+	 */
+	public void setChulijieguo(String chulijieguo) {
+		this.chulijieguo = chulijieguo;
+	}
+	/**
+	 * 获取：处理结果
+	 */
+	public String getChulijieguo() {
+		return chulijieguo;
 	}
 	/**
 	 * 设置：报警时间

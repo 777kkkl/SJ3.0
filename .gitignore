@@ -1,42 +1,35 @@
-HELP.md
+# 编译输出
 target/
-!.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**
-!**/src/test/**
+**/target/
+**/dist/
+**/node_modules/
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
+# IDE 文件
+.idea/
+.vscode/
 *.iml
 *.ipr
+*.iws
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-
-### VS Code ###
-.vscode/
-
-### Custom ###
-kkeep/
-query
-**/node_modules/
+# 日志文件
 *.log
-upload/
-*.pyc
-__pycache__/
-*.pyc
-.venv/
+logs/
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件
+*.tmp
+*.swp
+*.bak
+
+# 数据库文件（如果不需要备份数据库）
+# *.sql
+
+# 配置文件中的敏感信息（可选）
+# src/main/resources/application.yml
+
+# 其他
+kkeep/

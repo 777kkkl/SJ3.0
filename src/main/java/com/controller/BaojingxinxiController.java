@@ -1,5 +1,4 @@
 package com.controller;
-
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.text.ParseException;
@@ -12,7 +11,6 @@ import java.util.Iterator;
 import java.util.Date;
 import java.util.List;
 import java.util.Collections;
-
 import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletRequest;
 import com.utils.ValidatorUtils;
@@ -30,10 +28,8 @@ import com.baomidou.mybatisplus.mapper.EntityWrapper;
 import com.baomidou.mybatisplus.mapper.Wrapper;
 import com.annotation.IgnoreAuth;
 import com.annotation.SysLog;
-
 import com.entity.BaojingxinxiEntity;
 import com.entity.view.BaojingxinxiView;
-
 import com.service.BaojingxinxiService;
 import com.service.TokenService;
 import com.utils.PageUtils;
@@ -55,12 +51,6 @@ import java.io.IOException;
 public class BaojingxinxiController {
     @Autowired
     private BaojingxinxiService baojingxinxiService;
-
-
-
-
-
-
 
 
     /**
@@ -154,8 +144,6 @@ public class BaojingxinxiController {
     }
 
 
-
-
     /**
      * 后台保存
      */
@@ -209,15 +197,6 @@ public class BaojingxinxiController {
         baojingxinxiService.deleteBatchIds(Arrays.asList(ids));
         return R.ok();
     }
-
-
-
-
-
-
-
-
-
 
     /**
      * 总数量

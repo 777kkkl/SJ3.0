@@ -56,38 +56,45 @@
 						</template>
 					</el-table-column>
 					<el-table-column :resizable='true' :sortable='true'  
-						prop="guanlizhanghao"
-						label="管理账号">
-						<template slot-scope="scope">
-							{{scope.row.guanlizhanghao}}
-						</template>
-					</el-table-column>
-					<el-table-column :resizable='true' :sortable='true'  
-						prop="guanlixingming"
-						label="管理姓名">
-						<template slot-scope="scope">
-							{{scope.row.guanlixingming}}
-						</template>
-					</el-table-column>
-					<el-table-column :resizable='true' :sortable='true'  
-						prop="xiaoqumingcheng"
-						label="小区名称">
-						<template slot-scope="scope">
-							{{scope.row.xiaoqumingcheng}}
-						</template>
-					</el-table-column>
-					<el-table-column :resizable='true' :sortable='true'  
-						prop="xiaoqudizhi"
-						label="小区地址">
-						<template slot-scope="scope">
-							{{scope.row.xiaoqudizhi}}
-						</template>
-					</el-table-column>
-					<el-table-column :resizable='true' :sortable='true'  
 						prop="baojingneirong"
 						label="报警内容">
 						<template slot-scope="scope">
 							{{scope.row.baojingneirong}}
+						</template>
+					</el-table-column>
+					<el-table-column :resizable='true' :sortable='true'  
+						prop="baojingleibie"
+						label="报警类型">
+						<template slot-scope="scope">
+							<el-tag :type="getBaojingTypeTag(scope.row.baojingleibie)">{{scope.row.baojingleibie}}</el-tag>
+						</template>
+					</el-table-column>
+					<el-table-column :resizable='true' :sortable='true'  
+						prop="baojingjibie"
+						label="报警级别">
+						<template slot-scope="scope">
+							<el-tag :type="getBaojingLevelTag(scope.row.baojingjibie)" effect="dark">{{scope.row.baojingjibie}}</el-tag>
+						</template>
+					</el-table-column>
+					<el-table-column :resizable='true' :sortable='true'  
+						prop="baojingzhuangtai"
+						label="报警状态">
+						<template slot-scope="scope">
+							<el-tag :type="getBaojingStatusTag(scope.row.baojingzhuangtai)" effect="dark">{{scope.row.baojingzhuangtai}}</el-tag>
+						</template>
+					</el-table-column>
+					<el-table-column :resizable='true' :sortable='true'  
+						prop="chuliren"
+						label="处理人">
+						<template slot-scope="scope">
+							{{scope.row.chuliren}}
+						</template>
+					</el-table-column>
+					<el-table-column :resizable='true' :sortable='true'  
+						prop="chulijieguo"
+						label="处理结果">
+						<template slot-scope="scope">
+							{{scope.row.chulijieguo}}
 						</template>
 					</el-table-column>
 					<el-table-column :resizable='true' :sortable='true'  
@@ -191,6 +198,29 @@
 			AddOrUpdate,
 		},
 		methods: {
+			// 获取报警类型标签颜色
+			getBaojingTypeTag(type) {
+				if (type === '违规行为') return 'warning';
+				if (type === '配送问题') return 'info';
+				if (type === '卫生问题') return 'success';
+				if (type === '安全隐患') return 'danger';
+				if (type === '设备故障') return 'warning';
+				return '';
+			},
+			// 获取报警级别标签颜色
+			getBaojingLevelTag(level) {
+				if (level === '一般') return 'success';
+				if (level === '紧急') return 'warning';
+				if (level === '严重') return 'danger';
+				return '';
+			},
+			// 获取报警状态标签颜色
+			getBaojingStatusTag(status) {
+				if (status === '待处理') return 'warning';
+				if (status === '处理中') return 'primary';
+				if (status === '已处理') return 'success';
+				return '';
+			},
 			contentStyleChange() {
 				this.contentPageStyleChange()
 			},

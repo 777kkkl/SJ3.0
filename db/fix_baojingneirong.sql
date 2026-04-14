@@ -1,0 +1,17 @@
+-- 修复报警内容字段
+-- 使用十六进制避免编码问题
+
+UPDATE baojingxinxi SET 
+  baojingneirong = 0xE5A496E58D96E59198E69CAAE799BBE8AEB0E8BF9BE585A5E5B08FE58CBA
+WHERE id = 1;
+
+UPDATE baojingxinxi SET 
+  baojingneirong = 0xE5A496E58D96E9858DE98081E8B685E697B6E69CAAE587BAE5B08FE58CBA
+WHERE id = 2;
+
+UPDATE baojingxinxi SET 
+  baojingneirong = 0xE5A496E58D96E59198E8A2ABE68A95E8AF89E69C8DE58F8AE697B6E5A484E79086
+WHERE id = 3;
+
+-- 验证
+SELECT id, baojingbianhao, baojingneirong FROM baojingxinxi ORDER BY id;

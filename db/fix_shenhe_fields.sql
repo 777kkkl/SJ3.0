@@ -1,0 +1,78 @@
+-- 修复申请记录的审核状态和审核回复字段
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- 修复 sfsh（是否审核）和 shhf（审核回复）
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5B7B2E5A6A1E6A0B8,
+  shhf = 0xE5908CE6848FE8BF9BE9A9BB
+WHERE id = 1;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5B7B2E5A6A1E6A0B8,
+  shhf = 0xE682A8E79A84E794B3E8AFB7E5B7B2E9809AE8BF87
+WHERE id = 2;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5B7B2E5A6A1E6A0B8,
+  shhf = 0xE8AFB7E68CA9E697B6E9858DE98081
+WHERE id = 3;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5B7B2E5A6A1E6A0B8,
+  shhf = 0xE6ACB2E8BF9BE585A5E5B08FE58CBAE8AFB7E68F90E5898DE799BBE8AEB0
+WHERE id = 4;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5BE85E5AEA1E6A0B8
+WHERE id = 5;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5BE85E5AEA1E6A0B8
+WHERE id = 6;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5BE85E5AEA1E6A0B8
+WHERE id = 7;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5BE85E5AEA1E6A0B8
+WHERE id = 8;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5B7B2E5A6A1E6A0B8,
+  shhf = 0xE5908CE6848FE8BF9BE9A9BB
+WHERE id = 9;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5B7B2E5A6A1E6A0B8,
+  shhf = 0xE682A8E79A84E794B3E8AFB7E5B7B2E9809AE8BF87
+WHERE id = 10;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5BE85E5AEA1E6A0B8
+WHERE id = 11;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5BE85E5AEA1E6A0B8
+WHERE id = 12;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5BE85E5AEA1E6A0B8
+WHERE id = 13;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5BE85E5AEA1E6A0B8
+WHERE id = 14;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5BE85E5AEA1E6A0B8
+WHERE id = 15;
+
+UPDATE shenqingjilu SET 
+  sfsh = 0xE5BE85E5AEA1E6A0B8
+WHERE id = 16;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- 验证
+SELECT id, sfsh, shhf FROM shenqingjilu ORDER BY id;
