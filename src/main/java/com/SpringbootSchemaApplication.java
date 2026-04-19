@@ -12,7 +12,7 @@ public class SpringbootSchemaApplication extends SpringBootServletInitializer {
 
     public static void main(String[] args) {
         SpringApplication.run(SpringbootSchemaApplication.class, args);
-        System.out.println("项目启动成功，请访问: http://localhost:8080/springboot79a1788k/admin/dist/index.html");
+        System.out.println("项目启动成功，请访问: http://localhost:8080/ShuiJing/admin/dist/index.html");
     }
 
     @Override

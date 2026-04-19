@@ -1,8 +1,8 @@
 const base = {
     get() {
         return {
-            url : "http://localhost:8080/springboot79a1788k/",
-            name: "springboot79a1788k",
+            url : "http://localhost:8080/ShuiJing/",
+            name: "ShuiJing",
             // 退出到首页链接
             indexUrl: ''
         };

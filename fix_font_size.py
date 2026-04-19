@@ -1,5 +1,5 @@
 
-file_path = r"d:\JAVA\bibi\springboot79a1788k\src\main\resources\admin\admin\src\components\index\IndexAsideStatic.vue"
+file_path = r"d:\JAVA\bibi\ShuiJing\src\main\resources\admin\admin\src\components\index\IndexAsideStatic.vue"
 
 try:
     with open(file_path, 'r', encoding='utf-8') as f:

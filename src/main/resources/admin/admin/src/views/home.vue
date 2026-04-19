@@ -99,49 +99,56 @@
 
     <!-- ECharts -->
     <el-row :gutter="20" class="charts-row">
-      <!-- 左侧：配送平台分布饼图 -->
-      <el-col :span="12">
+      <!-- 管理员/小区管理员：显示配送平台分布饼图 -->
+      <el-col :span="12" v-if="currentRole !== '外卖员'">
         <div id="churujiluChart1" class="chart-box animate__animated animate__fadeInUp" style="animation-delay: 0.4s"></div>
       </el-col>
       
-      <!-- 右侧：外卖员个人信息卡片 -->
-      <el-col :span="12" v-if="currentRole === '外卖员'">
-        <div class="profile-card animate__animated animate__fadeInUp" style="animation-delay: 0.5s">
+      <!-- 外卖员：显示个人信息卡片（占据左侧或全宽，取决于你的布局偏好，这里先改为占据一半并居中显示） -->
+      <el-col :span="currentRole === '外卖员' ? 24 : 12">
+        <div v-if="currentRole === '外卖员'" class="profile-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s">
           <div class="profile-header">
-            <h3>个人信息</h3>
+            <h3>我的工作名片</h3>
           </div>
           <div class="profile-body">
-            <div class="profile-item">
-              <div class="item-label">外卖姓名</div>
-              <div class="item-value">{{ waimaiInfo.waimaixingming || '-' }}</div>
-            </div>
-            <div class="profile-item">
-              <div class="item-label">配送平台</div>
-              <div class="item-value">{{ waimaiInfo.peisongpingtai || '-' }}</div>
-            </div>
-            <div class="profile-item">
-              <div class="item-label">联系电话</div>
-              <div class="item-value">{{ waimaiInfo.lianxidianhua || '-' }}</div>
-            </div>
-            <div class="profile-item">
-              <div class="item-label">信誉等级</div>
-              <div class="item-value">
-                <div class="star-rating">
-                  <span v-for="n in 5" :key="n" class="star" :class="{ active: n <= waimaiInfo.xinyuqingkuang }">★</span>
+            <el-row :gutter="40">
+              <el-col :span="12">
+                <div class="profile-item">
+                  <div class="item-label">外卖员姓名</div>
+                  <div class="item-value">{{ waimaiInfo.waimaixingming || '-' }}</div>
                 </div>
-              </div>
-            </div>
-            <div class="profile-item">
-              <div class="item-label">本月配送</div>
-              <div class="item-value">{{ this.churujiluCount }} 单</div>
-            </div>
+                <div class="profile-item">
+                  <div class="item-label">所属平台</div>
+                  <div class="item-value">{{ waimaiInfo.peisongpingtai || '-' }}</div>
+                </div>
+                <div class="profile-item">
+                  <div class="item-label">联系电话</div>
+                  <div class="item-value">{{ waimaiInfo.lianxidianhua || '-' }}</div>
+                </div>
+              </el-col>
+              <el-col :span="12">
+                <div class="profile-item">
+                  <div class="item-label">信誉星级</div>
+                  <div class="item-value">
+                    <div class="star-rating">
+                      <span v-for="n in 5" :key="n" class="star" :class="{ active: n <= waimaiInfo.xinyuqingkuang }">★</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="profile-item">
+                  <div class="item-label">本月通行频次</div>
+                  <div class="item-value">{{ this.churujiluCount }} 次</div>
+                </div>
+                <div class="profile-item notice-item">
+                  <div class="item-label">温馨提示</div>
+                  <div class="item-value notice-text">请在提交申请后，耐心等待管理员审核通过</div>
+                </div>
+              </el-col>
+            </el-row>
           </div>
         </div>
-      </el-col>
-      
-      <!-- 管理员/小区管理员：显示折线图 -->
-      <el-col :span="12" v-else>
-        <div id="churujiluChart2" class="chart-box animate__animated animate__fadeInUp" style="animation-delay: 0.5s"></div>
+        <!-- 管理员/小区管理员：右侧显示折线图 -->
+        <div v-else id="churujiluChart2" class="chart-box animate__animated animate__fadeInUp" style="animation-delay: 0.5s"></div>
       </el-col>
     </el-row>
   </div>
@@ -699,6 +706,10 @@ export default {
         font-size: 14px;
         color: #333;
         font-weight: 600;
+
+        &.notice-text {
+          color: #ff4d4f;
+        }
 
         .star-rating {
           display: inline-flex;

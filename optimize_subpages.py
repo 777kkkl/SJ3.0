@@ -31,7 +31,7 @@ def optimize_file(file_path):
             f.write(content)
 
 def main():
-    base_dir = r'd:\JAVA\bibi\springboot79a1788k\src\main\resources\admin\admin\src\views\modules'
+    base_dir = r'd:\JAVA\bibi\ShuiJing\src\main\resources\admin\admin\src\views\modules'
     
     for root, dirs, files in os.walk(base_dir):
         for file in files:

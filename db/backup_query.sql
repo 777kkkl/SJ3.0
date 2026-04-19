@@ -33,5 +33,5 @@ SELECT * FROM config;
 
 -- ============================================
 -- 如需导出为 SQL 文件，可使用以下命令：
--- mysqldump -u root -p123456 springboot79a1788k > backup_20260414.sql
+-- mysqldump -u root -p123456 ShuiJing > backup_20260414.sql
 -- ============================================
