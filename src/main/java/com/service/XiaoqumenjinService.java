@@ -13,10 +13,6 @@ import com.entity.view.XiaoqumenjinView;
 
 /**
  * 小区门禁
- *
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 public interface XiaoqumenjinService extends IService<XiaoqumenjinEntity> {
 

@@ -14,10 +14,6 @@ import com.entity.view.ShipinjiankongView;
 
 /**
  * 视频监控
- * 
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 public interface ShipinjiankongDao extends BaseMapper<ShipinjiankongEntity> {
 	

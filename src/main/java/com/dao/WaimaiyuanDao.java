@@ -14,10 +14,6 @@ import com.entity.view.WaimaiyuanView;
 
 /**
  * 外卖员
- * 
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 public interface WaimaiyuanDao extends BaseMapper<WaimaiyuanEntity> {
 	

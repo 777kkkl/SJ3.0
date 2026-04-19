@@ -13,10 +13,6 @@ import com.entity.view.BaojingxinxiView;
 
 /**
  * 报警信息
- *
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 public interface BaojingxinxiService extends IService<BaojingxinxiEntity> {
 

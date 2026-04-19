@@ -13,10 +13,6 @@ import com.entity.view.ChurujiluView;
 
 /**
  * 出入记录
- *
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 public interface ChurujiluService extends IService<ChurujiluEntity> {
 

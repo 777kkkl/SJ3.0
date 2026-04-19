@@ -13,10 +13,6 @@ import com.entity.view.ShenqingjiluView;
 
 /**
  * 申请记录
- *
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 public interface ShenqingjiluService extends IService<ShenqingjiluEntity> {
 

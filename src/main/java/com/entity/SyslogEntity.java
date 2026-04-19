@@ -23,10 +23,6 @@ import com.baomidou.mybatisplus.enums.IdType;
 
 /**
  * 系统日志
- * 数据库通用操作实体类（普通增删改查）
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 @TableName("syslog")
 public class SyslogEntity<T> implements Serializable {
@@ -41,7 +37,6 @@ public class SyslogEntity<T> implements Serializable {
 		try {
 			BeanUtils.copyProperties(this, t);
 		} catch (IllegalAccessException | InvocationTargetException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}

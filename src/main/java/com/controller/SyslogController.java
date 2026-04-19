@@ -46,9 +46,6 @@ import java.io.IOException;
 /**
  * 系统日志
  * 后端接口
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 @RestController
 @RequestMapping("/syslog")

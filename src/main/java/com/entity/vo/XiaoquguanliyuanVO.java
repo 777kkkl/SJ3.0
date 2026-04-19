@@ -12,9 +12,6 @@ import java.io.Serializable;
 
 /**
  * 小区管理员
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 public class XiaoquguanliyuanVO  implements Serializable {
 	private static final long serialVersionUID = 1L;

@@ -13,11 +13,6 @@ import com.utils.EncryptUtil;
 
 /**
  * 出入记录
- * 后端返回视图实体辅助类   
- * （通常后端关联的表或者自定义的字段需要返回使用）
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 @TableName("churujilu")
 public class ChurujiluView  extends ChurujiluEntity implements Serializable {
@@ -30,7 +25,6 @@ public class ChurujiluView  extends ChurujiluEntity implements Serializable {
  	try {
 			BeanUtils.copyProperties(this, churujiluEntity);
 		} catch (IllegalAccessException | InvocationTargetException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
  		

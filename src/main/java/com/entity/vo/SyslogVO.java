@@ -12,9 +12,6 @@ import java.io.Serializable;
 
 /**
  * 系统日志
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 public class SyslogVO  implements Serializable {
 	private static final long serialVersionUID = 1L;

@@ -14,10 +14,6 @@ import com.entity.view.SyslogView;
 
 /**
  * 系统日志
- * 
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 public interface SyslogDao extends BaseMapper<SyslogEntity> {
 	

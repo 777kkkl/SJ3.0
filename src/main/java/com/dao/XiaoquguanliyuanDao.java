@@ -14,10 +14,6 @@ import com.entity.view.XiaoquguanliyuanView;
 
 /**
  * 小区管理员
- * 
- * @author 
- * @email 
- * @date 2024-12-11 20:50:53
  */
 public interface XiaoquguanliyuanDao extends BaseMapper<XiaoquguanliyuanEntity> {
 	
